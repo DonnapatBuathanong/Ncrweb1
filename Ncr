@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>มากกว่า 500 แบรนด์ที่ไว้วางใจเรา</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#ffffff; --gray:#666666; --black:#111111; --red:#990000;
+  --fs-lg:28px; --fs-md:14px; --fs-sm:8px;
+  --radius:8px;
+  color-scheme: light;
+  box-sizing:border-box;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Noto Sans Thai",system-ui,sans-serif;
+  font-size:var(--fs-md);
+  color:var(--black);
+  background:var(--white);
+}
+
+/* ---------- แถบนำทาง ---------- */
+.nav{
+  position:fixed; z-index:10;
+  top:calc(16px + env(safe-area-inset-top,0px));
+  left:50%; transform:translateX(-50%);
+  max-width:calc(100% - 24px);
+  display:flex; justify-content:center; gap:28px;
+  padding:12px 28px;
+  background:rgba(255,255,255,.45);
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
+  border:none; border-radius:var(--radius);
+  overflow-x:auto; white-space:nowrap;
+}
+.nav a{
+  color:#000; text-decoration:none;
+  font-size:var(--fs-md); font-weight:300;
+}
+.nav a:hover{font-weight:400}
+
+/* ปุ่ม LINE OA (แถวเดียวกับแถบนำทาง อยู่ขวามือ แยกกรอบ) */
+.line-btn{
+  position:fixed; z-index:10;
+  top:calc(16px + env(safe-area-inset-top,0px));
+  right:20px;
+  display:inline-flex; align-items:center;
+  padding:12px 20px;
+  background:#06C755; color:#ffffff;
+  font-family:inherit; font-size:var(--fs-md); font-weight:400; line-height:1.5;
+  text-decoration:none;
+  border:none; border-radius:var(--radius);
+}
+@media (max-width:720px){
+  .nav{left:12px; transform:none; max-width:calc(100% - 132px); justify-content:flex-start; gap:20px; padding:12px 18px}
+  .line-btn{right:12px; padding:12px 14px}
+}
+
+/* ---------- หน้าปก ---------- */
+.hero{
+  min-height:100vh; min-height:100svh;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; gap:16px;
+  padding:96px 20px 48px;
+  background:#999 url("https://i.ibb.co/yczZQcnS/DEE-PUS.jpg") center/cover no-repeat;
+}
+.hero h1{
+  margin:0;
+  font-size:var(--fs-lg); font-weight:400;
+  background:linear-gradient(90deg,#111111 0%,#990000 50%,#ffffff 100%);
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; color:transparent;
+}
+.hero p{margin:0; font-size:12px; color:var(--gray)}
+.cta{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:8px}
+.btn{
+  display:inline-block; padding:10px 24px;
+  font-family:inherit; font-size:var(--fs-md);
+  border-radius:var(--radius); text-decoration:none; cursor:pointer;
+}
+.btn-primary{background:var(--red); color:#000; border:1px solid var(--red)}
+.btn-outline{background:transparent; color:#000; border:1px solid #000}
+
+/* ---------- บอดี้ ---------- */
+.body{background:var(--white); padding:64px 20px}
+.grid{
+  max-width:1100px; margin:0 auto;
+  display:grid; grid-template-columns:repeat(4,1fr); gap:16px;
+}
+.card{margin:0; text-align:center}
+.card .frame{
+  aspect-ratio:1/1; width:100%;
+  border-radius:var(--radius); overflow:hidden; background:#f2f2f2;
+}
+.card img{width:100%; height:100%; object-fit:cover; display:block}
+.card figcaption{margin-top:8px; font-size:12px; color:var(--gray); text-align:center}
+@media (max-width:720px){ .grid{grid-template-columns:repeat(2,1fr)} }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#home">หน้าหลัก</a>
+  <a href="#products">ผลิตภัณฑ์</a>
+  <a href="#contact">ติดต่อเรา</a>
+  <a href="#help">ช่วยเหลือ</a>
+  <a href="#about">เกี่ยวกับเรา</a>
+</nav>
+
+<a class="line-btn" id="line-btn" href="#">LINEOA</a>
+
+<header class="hero" id="home">
+  <h1>มากกว่า 500 แบรนด์ที่ไว้วางใจเรา</h1>
+  <p>กว่า 12 ปีที่เรารับผลิตบรรจุภัณฑ์แบบซองให้หลากหลายแบรนด์</p>
+  <div class="cta">
+    <a class="btn btn-primary" id="quote-btn" href="#">ขอใบเสนอราคา</a>
+    <a class="btn btn-outline" href="#products">ดูว่ามีอะไร</a>
+  </div>
+</header>
+
+<main class="body" id="products">
+  <div class="grid">
+    <figure class="card">
+      <div class="frame"><img src="https://i.ibb.co/mrmdPmMR/DEE-PUS-13.jpg" alt="ถุงซิปล็อก"></div>
+      <figcaption>ถุงซิปล็อก</figcaption>
+    </figure>
+    <figure class="card">
+      <div class="frame"><img src="https://i.ibb.co/MkqjY6Qs/DEE-PUS-14.jpg" alt="ถุงซีลติดฝา"></div>
+      <figcaption>ถุงซีลติดฝา</figcaption>
+    </figure>
+    <figure class="card">
+      <div class="frame"><img src="https://i.ibb.co/Tn2ZRgx/DEE-PUS.jpg" alt="ถุงซีล 2 ด้าน"></div>
+      <figcaption>ถุงซีล 2 ด้าน</figcaption>
+    </figure>
+    <!-- กรอบที่ 4: ใส่รูปและข้อความภายหลัง -->
+    <figure class="card">
+      <div class="frame"></div>
+      <figcaption>&nbsp;</figcaption>
+    </figure>
+  </div>
+</main>
+
+<script>
+  // ใส่ลิงก์ LINE OA ที่นี่ เช่น "https://lin.ee/xxxxxxx"
+  const LINE_OA_URL = "";
+  // ปุ่ม "ขอใบเสนอราคา" และปุ่ม "LINEOA" ใช้ลิงก์เดียวกัน
+  ["quote-btn", "line-btn"].forEach(function (id) {
+    const el = document.getElementById(id);
+    if (LINE_OA_URL) { el.href = LINE_OA_URL; el.target = "_blank"; el.rel = "noopener"; }
+  });
+</script>
+</body>
+</html>
